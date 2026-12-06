@@ -4,23 +4,23 @@ year: 2022
 repo: NMBURobotics__vox_nav
 url: https://github.com/NMBURobotics/vox_nav
 commit: 1d66004
-paper: Elevation State-Space: Surfel-Based Navigation in Uneven Environments for Mobile Robots
+paper: "Elevation State-Space: Surfel-Based Navigation in Uneven Environments for Mobile Robots"
 languages: C++, Python
 ros: ROS 2 Humble
-upstream_docker: Dockerfile broken (Foxy + VNC desktop + CUDA 11.4 install + casadi/ACADO from git, vcs-imports the foxy-era underlay; not tried: needs GPU/CUDA, Foxy EOL; superseded by humble code)
+upstream_docker: "Dockerfile broken (Foxy + VNC desktop + CUDA 11.4 install + casadi/ACADO from git, vcs-imports the foxy-era underlay; not tried: needs GPU/CUDA, Foxy EOL; superseded by humble code)"
 replication_files: CLAUDE.md, docker/Dockerfile.demo, docker/demo/run_demo.bash, docker/demo/plan_client.py, docker/demo/params.yaml
 base_image: ros:humble
-gpu_required: no
+gpu_required: "no"
 data: bundled (vox_nav_bringup/maps/uneven_world.pcd, 1.84 M points, 29 MB)
 demo: map_manager_no_gps builds octomap + elevated surfels from uneven_world.pcd; planner_server with ElevationPlanner, SE2Planner, SE3Planner (OMPL PRMstar, 5 s) answers 5 fixed start/goal queries; paths are scored against the terrain
 run_command: docker build -f docker/Dockerfile.demo -t osrr/nmburobotics__vox_nav:demo . && docker run --rm --name osrr_voxnav -e ROS_DOMAIN_ID=203 osrr/nmburobotics__vox_nav:demo
 result: success
-result_detail: ElevationPlanner 4/5 queries solved (36-72 m paths, z spans up to 12 m, median 1.8 m above ground, 90% of poses on terrain, goal error <0.4 m); SE2 1/5 (approximate, stops 10 m short), SE3 1/5 (path tunnels under the terrain); RESULT: PASS
+result_detail: "ElevationPlanner 4/5 queries solved (36-72 m paths, z spans up to 12 m, median 1.8 m above ground, 90% of poses on terrain, goal error <0.4 m); SE2 1/5 (approximate, stops 10 m short), SE3 1/5 (path tunnels under the terrain); RESULT: PASS"
 fixes: build only msgs/utilities/map_server/planning (skip CUDA, casadi, ACADO, controllers); LIBRARY_PATH for bare -lompl (ros-humble-ompl in /opt/ros/humble/lib); OMPL_HAVE_FLANN=1 in ompl/config.h + libflann-dev (native planners include NearestNeighborsFLANN.h); restore FCL 0.5 octree semantics (free_threshold_log_odds) in FCL 0.7 header so log-odds-0 map/surfel voxels count as occupied
 image_size: 3.37 GB
 build_minutes: 5
 work_minutes: 40
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
