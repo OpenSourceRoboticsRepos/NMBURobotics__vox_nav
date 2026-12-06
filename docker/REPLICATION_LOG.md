@@ -117,7 +117,8 @@ because the surface-only octomap plus coarse motion checking lets free 3D paths 
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/IROS/2022/repos/NMBURobotics__vox_nav
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/NMBURobotics__vox_nav.git
+cd NMBURobotics__vox_nav
 docker build -f docker/Dockerfile.demo -t osrr/nmburobotics__vox_nav:demo .
 docker run --rm --name osrr_voxnav -e ROS_DOMAIN_ID=203 osrr/nmburobotics__vox_nav:demo
 # options: -e PLUGINS="ElevationPlanner OptimalElevationPlanner" -e PLANNER=RRTstar -e PLANNER_TIMEOUT=10
