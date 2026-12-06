@@ -56,3 +56,10 @@ docker run --rm --name osrr_voxnav -e ROS_DOMAIN_ID=203 osrr/nmburobotics__vox_n
 ```
 
 Gotcha: `planner_server` never completes/aborts a goal when planning fails, so clients must time out.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/nmburobotics__vox_nav:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/nmburobotics__vox_nav:demo osrr/nmburobotics__vox_nav:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
